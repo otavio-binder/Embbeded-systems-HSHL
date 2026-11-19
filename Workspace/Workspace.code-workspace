@@ -1,0 +1,91 @@
+{
+	"folders": [
+		{
+			"name": "Workspace",
+			"path": "."
+		},
+		{
+			"name": "StatusRegProject",
+			"path": "StatusRegFolder/StatusRegProject"
+		},
+		{
+			"name": "SumProject",
+			"path": "SumFolder/SumProject"
+		},
+		{
+			"name": "LedProject",
+			"path": "FolderLED/LedProject"
+		}
+	],
+	"settings": {
+		"mplab.clangd.compileCommandsDir": "${workspaceFolder}/StatusRegFolder/StatusRegProject/_build/StatusRegProject/default",
+		"mplab.clangd.arguments": [
+			"--header-insertion=never"
+		],
+		"mplab.clangd.path": "c:\\Program Files\\Microchip\\xc8\\v3.10\\bin\\xc8-clangd.exe",
+		"memory-inspector.debugTypes": [
+			"arm-debugger",
+			"embedded-debug",
+			"gdb",
+			"gdbtarget",
+			"mplab-core-da"
+		],
+		"mplab.ioview.columnHeaders": {
+			"Project01-default": [
+				"Name",
+				"Address",
+				"Description",
+				"Decimal",
+				"Value",
+				"Bits"
+			],
+			"StatusRegProject-default": [
+				"Name",
+				"Address",
+				"Description",
+				"Decimal",
+				"Value",
+				"Bits"
+			],
+			"LedProject-default": [
+				"Name",
+				"Address",
+				"Description",
+				"Decimal",
+				"Value",
+				"Bits"
+			]
+		},
+		"mplab.ioview.columnWidths": {
+			"Project01-default": [
+				100,
+				100,
+				100,
+				100,
+				100,
+				600
+			],
+			"StatusRegProject-default": [
+				100,
+				100,
+				100,
+				100,
+				100,
+				600
+			],
+			"LedProject-default": [
+				100,
+				100,
+				100,
+				100,
+				100,
+				600
+			]
+		},
+		"mplab.ioview.taggedNodes": {
+			"Project01-default": [],
+			"StatusRegProject-default": [],
+			"LedProject-default": []
+		}
+	}
+}
