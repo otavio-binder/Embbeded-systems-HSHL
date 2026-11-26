@@ -15,6 +15,14 @@
 		{
 			"name": "LedProject",
 			"path": "FolderLED/LedProject"
+		},
+		{
+			"name": "LedRawProject",
+			"path": "LedRawFolder/LedRawProject"
+		},
+		{
+			"name": "LedBarProject",
+			"path": "LedBarFolder/LedBarProject"
 		}
 	],
 	"settings": {
