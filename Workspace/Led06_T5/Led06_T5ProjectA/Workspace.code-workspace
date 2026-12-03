@@ -1,0 +1,37 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"name": "LedRawProject",
+			"path": "../../LedRawFolder/LedRawProject"
+		},
+		{
+			"name": "LedBarProject",
+			"path": "../../LedBarFolder/LedBarProject"
+		},
+		{
+			"name": "LedROWProject",
+			"path": "../../LedROWFolder/LedROWProject"
+		},
+		{
+			"name": "Led06_T5ProjectA",
+			"path": "."
+		}
+	],
+	"settings": {
+		"mplab.clangd.compileCommandsDir": "${workspaceFolder}/LedRawFolder/LedRawProject/_build/LedRawProject/default",
+		"mplab.clangd.arguments": [
+			"--header-insertion=never"
+		],
+		"mplab.clangd.path": "c:\\Program Files\\Microchip\\xc8\\v3.10\\bin\\xc8-clangd.exe",
+		"memory-inspector.debugTypes": [
+			"arm-debugger",
+			"embedded-debug",
+			"gdb",
+			"gdbtarget",
+			"mplab-core-da"
+		]
+	}
+}

@@ -8,7 +8,7 @@ int main(void){
     PORTB.PIN2CTRL = PORT_PULLUPEN_bm;
     PORTB.OUTSET = PIN3_bm; // Set PB3 high to turn off the LED
     PORTB.DIRSET = PIN3_bm; // Set PB3 as output
-   bool buttonWasPressed = false;
+    bool buttonWasPressed = false;
 
 while (1) {
     bool buttonIsPressed = !(PORTB.IN & PIN2_bm);
