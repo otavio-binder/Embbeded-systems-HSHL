@@ -1,3 +1,15 @@
 {
-    "cmake.sourceDirectory": "J:/Arquivos_Unb/HSHL/Embbeded-systems-HSHL/Workspace/Led06_T5/Led06_T5ProjectA/cmake/Led06_T5ProjectA/default"
+    "cmake.sourceDirectory": "J:/Arquivos_Unb/HSHL/Embbeded-systems-HSHL/Workspace/Led06_T5/Led06_T5ProjectA/cmake/Led06_T5ProjectA/default",
+    "mplab.clangd.compileCommandsDir": "${workspaceFolder}/_build/Led06_T5ProjectA/default",
+    "mplab.clangd.arguments": [
+        "--header-insertion=never"
+    ],
+    "mplab.clangd.path": "c:\\Program Files\\Microchip\\xc8\\v3.10\\bin\\xc8-clangd.exe",
+    "memory-inspector.debugTypes": [
+        "arm-debugger",
+        "embedded-debug",
+        "gdb",
+        "gdbtarget",
+        "mplab-core-da"
+    ]
 }

@@ -15,8 +15,13 @@
     REVERSE,
     BOUNCE,
     FILL_UP,
+    FILL_UP_DOWN,
+    CATCHING_UP,
+    MEET_UP,
     EMPTY_DOWN,
 } State;
+
+volatile uint8_t button_state = 0;
 
 ISR(PORTB_PORT_vect)
 {
@@ -27,7 +32,7 @@ ISR(PORTB_PORT_vect)
     }
 }
 
-volatile uint8_t button_state = 0;
+
 int main(void)
  {
     PORTB.PIN2CTRL = PORT_PULLUPEN_bm | PORT_ISC_FALLING_gc; //button 
@@ -52,7 +57,7 @@ int main(void)
             PORTC.OUT = (1 << pos);
             _delay_ms(250);
             pos += direction;
-            if (pos == 6) {
+            if (pos == 8) {
                 _delay_ms(500);
                 PORTC.OUT = 0x00;
                 pos = 0;
@@ -73,23 +78,65 @@ int main(void)
             PORTC.OUT = (1 << pos);
             _delay_ms(250);
             pos += direction;
-            if (pos == 0 || pos == 5) {
+            if (pos == 0 || pos == 7) {
                 direction = -direction;
             }
         }
         if (current_state == FILL_UP) {
             PORTC.OUT = 0x00;
             _delay_ms(500);
-            for (uint8_t i = 0; i < 6; i++) {
+            for (uint8_t i = 0; i < 8; i++) {
                 PORTC.OUT = (1 << (i+1)) - 1;
                 _delay_ms(250);
             }
         }
-        if (current_state == EMPTY_DOWN) {
-            PORTC.OUT = 0x3F;
+        if (current_state == FILL_UP_DOWN) {
+            PORTC.OUT = 0x00;
             _delay_ms(500);
-            for (uint8_t i = 0; i < 6; i++) {
-                PORTC.OUT = 0x3F >> (i+1);
+            for (uint8_t i = 0; i < 8; i++) {
+                PORTC.OUT = (1 << (i+1)) - 1;
+                _delay_ms(250);
+            }
+            for (uint8_t i = 0; i < 8; i++) {
+                PORTC.OUT = 0xFF >> (i+1);
+                _delay_ms(250);
+            }
+        }
+        if (current_state == CATCHING_UP) {
+            PORTC.OUT = 0x00;
+            _delay_ms(500);
+            for (uint8_t i = 0; i < 8; i++) {
+                PORTC.OUT = (1 << (i+1)) - 1;
+                _delay_ms(250);
+            }
+            for (uint8_t i = 0; i < 8; i++) {
+                PORTC.OUT = 0xFF << i;
+                _delay_ms(250);
+            }
+        }
+        if (current_state == MEET_UP) {
+            PORTC.OUT = 0x00;
+            _delay_ms(500);
+            uint8_t left = 8;
+            for (uint8_t right = 0; right < 4; right++) {
+                PORTC.OUT = (1 << (right+1)) - 1;
+                PORTC.OUT |= 0xFF << (left-1);
+                left--;
+                _delay_ms(250);
+            }
+            for (uint8_t right = 4; right > 0; right--) {
+                PORTC.OUT = (1 << (right-1)) - 1;
+                PORTC.OUT |= 0xFF << (left+1);
+                left++;
+                _delay_ms(250);
+            }
+
+        }
+        if (current_state == EMPTY_DOWN) {
+            PORTC.OUT = 0xFF;
+            _delay_ms(500);
+            for (uint8_t i = 0; i < 8; i++) {
+                PORTC.OUT = 0xFF >> (i+1);
                 _delay_ms(250);
             }
         }

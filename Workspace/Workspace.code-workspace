@@ -23,6 +23,10 @@
 		{
 			"name": "LedBarProject",
 			"path": "LedBarFolder/LedBarProject"
+		},
+		{
+			"name": "Led06_T5",
+			"path": "Led06_T5/Led06_T5ProjectA"
 		}
 	],
 	"settings": {
